@@ -1,0 +1,2176 @@
+
+<!DOCTYPE html>
+<html lang="hi" data-theme="aqua">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Maa ka safar - माँ का सफर</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Fraunces:ital,opsz,wght@0,9..144,700..900;1,9..144,700..900&family=Hind:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* =========================================================
+           1. LIGHT CLINIC 4-THEME SYSTEM
+        ========================================================= */
+        :root, [data-theme="aqua"] {
+            --primary: #0F766E;
+            --primary-dark: #115E59;
+            --accent: #14B8A6;
+            --bg: #F4FAFB;
+            --bg-grad: linear-gradient(180deg, #E8F6F6 0%, #F4FAFB 45%, #F9FDFD 100%);
+            --primary-soft: #E6F7F5;
+            --soft-subtle: #F2FBFA;
+            --border: #D5ECEC;
+            --bevel: #B2E0DD;
+            --glow: rgba(15, 118, 110, 0.14);
+            --hero-grad: linear-gradient(180deg, #FFFFFF 0%, #EEF9F8 100%);
+            --footer-grad: linear-gradient(180deg, #FFFFFF 0%, #EBF7F6 100%);
+        }
+        [data-theme="blue"] {
+            --primary: #1D4ED8;
+            --primary-dark: #1E40AF;
+            --accent: #3B82F6;
+            --bg: #F3F8FE;
+            --bg-grad: linear-gradient(180deg, #EAF2FE 0%, #F3F8FE 45%, #F8FBFF 100%);
+            --primary-soft: #E8F0FE;
+            --soft-subtle: #F2F7FE;
+            --border: #D4E4FA;
+            --bevel: #B1CCF6;
+            --glow: rgba(29, 78, 216, 0.14);
+            --hero-grad: linear-gradient(180deg, #FFFFFF 0%, #EFF5FE 100%);
+            --footer-grad: linear-gradient(180deg, #FFFFFF 0%, #ECF3FE 100%);
+        }
+        [data-theme="rose"] {
+            --primary: #BE123C;
+            --primary-dark: #9F1239;
+            --accent: #F43F5E;
+            --bg: #FFF5F7;
+            --bg-grad: linear-gradient(180deg, #FDECEF 0%, #FFF5F7 45%, #FFFBFD 100%);
+            --primary-soft: #FDECF1;
+            --soft-subtle: #FEF5F8;
+            --border: #F5DCE4;
+            --bevel: #F2BFD0;
+            --glow: rgba(190, 18, 60, 0.14);
+            --hero-grad: linear-gradient(180deg, #FFFFFF 0%, #FEF0F4 100%);
+            --footer-grad: linear-gradient(180deg, #FFFFFF 0%, #FCEEF2 100%);
+        }
+        [data-theme="mint"] {
+            --primary: #047857;
+            --primary-dark: #065F46;
+            --accent: #10B981;
+            --bg: #F2FBF7;
+            --bg-grad: linear-gradient(180deg, #E8F8F0 0%, #F2FBF7 45%, #F8FDFB 100%);
+            --primary-soft: #E6F7EE;
+            --soft-subtle: #F1FBF6;
+            --border: #D2EEE0;
+            --bevel: #ACE3C7;
+            --glow: rgba(4, 120, 87, 0.14);
+            --hero-grad: linear-gradient(180deg, #FFFFFF 0%, #EDFAF3 100%);
+            --footer-grad: linear-gradient(180deg, #FFFFFF 0%, #EAF8F0 100%);
+        }
+
+        :root {
+            --card-bg: #FFFFFF;
+            --text-main: #0F172A;
+            --text-body: #334155;
+            --text-muted: #64748B;
+            --card-shadow: 0 2px 6px rgba(15, 23, 42, 0.03), 0 6px 18px rgba(15, 23, 42, 0.04);
+        }
+
+        /* =========================================================
+           2. RESET & BASE TYPOGRAPHY
+        ========================================================= */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+        html, body {
+            font-family: 'Hind', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: #E5EFF2;
+            color: var(--text-main);
+            min-height: 100vh;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+        h1, h2, h3, h4, .uni-hero-title, .uni-m-val, .helpline-num, .week-pill, .btn-submit, .cta-clinic-btn {
+            font-family: 'Poppins', 'Hind', sans-serif;
+        }
+        button, input, select { font-family: inherit; }
+
+        .app-shell {
+            width: 100%;
+            max-width: 480px;
+            margin: 0 auto;
+            min-height: 100vh;
+            background: var(--bg-grad);
+            position: relative;
+            box-shadow: 0 0 38px rgba(15, 23, 42, 0.08);
+            padding-bottom: 106px;
+            overflow-x: hidden;
+        }
+
+        /* =========================================================
+           3. STRICT 3-COLUMN GRID STICKY HEADER
+        ========================================================= */
+        .app-header {
+            position: sticky;
+            top: 0;
+            z-index: 500;
+            background: rgba(255, 255, 255, 0.97);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+            display: grid;
+            grid-template-columns: 44px 1fr 44px;
+            align-items: center;
+            padding: 12px 12px 10px;
+        }
+        .header-spacer { width: 44px; height: 44px; }
+        .brand-center-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 0;
+            text-align: center;
+        }
+        .brand-row {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        .brand-logo-badge {
+            width: 40px;
+            height: 40px;
+            border-radius: 13px;
+            background: linear-gradient(145deg, #14B8A6, #0F766E);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 3px 9px rgba(15, 118, 110, 0.22), inset 0 1px 1.5px rgba(255, 255, 255, 0.45);
+            flex-shrink: 0;
+        }
+        .brand-name {
+            font-family: 'Fraunces', Georgia, serif;
+            font-weight: 800;
+            font-size: 24px;
+            line-height: 1.15;
+            letter-spacing: -0.015em;
+            display: inline-flex;
+            align-items: baseline;
+            gap: 5px;
+            position: relative;
+            padding-bottom: 5px;
+            padding-right: 11px;
+        }
+        .brand-name.footer-brand-wordmark { font-size: 22px; }
+        .brand-w-maa {
+            font-style: normal;
+            font-weight: 800;
+            background: linear-gradient(180deg, #FB7185 0%, #E11D48 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .brand-w-ka {
+            font-style: italic;
+            font-weight: 800;
+            background: linear-gradient(180deg, #A78BFA 0%, #7C3AED 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            padding-right: 1px;
+        }
+        .brand-w-safar {
+            font-style: normal;
+            font-weight: 800;
+            background: linear-gradient(180deg, #14B8A6 0%, #0F766E 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .brand-flourish {
+            position: absolute;
+            left: 2px;
+            right: 11px;
+            bottom: -1px;
+            width: calc(100% - 13px);
+            height: 7px;
+            color: var(--primary);
+            opacity: 0.45;
+            pointer-events: none;
+        }
+        .brand-sparkle {
+            position: absolute;
+            top: 0;
+            right: 0;
+            color: #7C3AED;
+            opacity: 0.88;
+            pointer-events: none;
+        }
+        .brand-tagline {
+            font-family: 'Hind', sans-serif;
+            font-size: 11.5px;
+            font-weight: 500;
+            color: #64748B;
+            line-height: 1.5;
+            margin-top: 6px;
+            text-align: center;
+        }
+
+        .theme-btn-wrap {
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+        }
+        .theme-btn {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            border: 1px solid var(--border);
+            background: var(--primary-soft);
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 2px 6px var(--glow);
+            transition: transform 0.14s ease;
+        }
+        .theme-btn:active { transform: scale(0.92); }
+
+        .theme-popover {
+            position: fixed;
+            top: 82px;
+            right: max(12px, calc(50% - 228px));
+            width: 226px;
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 10px;
+            box-shadow: 0 14px 32px rgba(15, 23, 42, 0.13);
+            border: 1px solid var(--border);
+            z-index: 800;
+            display: none;
+        }
+        .theme-popover.open { display: block; animation: popIn 0.15s ease; }
+        @keyframes popIn {
+            from { opacity: 0; transform: translateY(-4px) scale(0.97); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        .theme-pop-lbl {
+            font-family: 'Poppins', sans-serif;
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--text-muted);
+            margin-bottom: 6px;
+            padding-left: 8px;
+        }
+        .theme-opt {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 10px;
+            border-radius: 10px;
+            border: none;
+            background: transparent;
+            cursor: pointer;
+            font-family: 'Poppins', 'Hind', sans-serif;
+            font-size: 12.2px;
+            font-weight: 600;
+            color: var(--text-main);
+            text-align: left;
+        }
+        .theme-opt:hover, .theme-opt.active {
+            background: var(--primary-soft);
+            color: var(--primary-dark);
+        }
+        .theme-swatch {
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            flex-shrink: 0;
+            border: 2px solid #FFFFFF;
+            box-shadow: 0 0 0 1px rgba(15, 23, 42, 0.14);
+        }
+
+        /* =========================================================
+           4. VIEWS & SECTION CONTAINERS
+        ========================================================= */
+        .view-section {
+            display: none;
+            padding: 12px 10px 16px;
+            animation: fadeUp 0.18s ease;
+        }
+        .view-section.active { display: block; }
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .back-home-row { margin-bottom: 10px; }
+        .back-pill-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            color: var(--text-body);
+            padding: 7px 14px;
+            border-radius: 999px;
+            font-family: 'Poppins', 'Hind', sans-serif;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 2px 5px rgba(15, 23, 42, 0.03);
+        }
+
+        .section-label {
+            font-family: 'Poppins', 'Hind', sans-serif;
+            font-size: 14.5px;
+            font-weight: 700;
+            color: var(--text-main);
+            margin: 18px 4px 10px;
+            display: flex;
+            align-items: center;
+            gap: 7px;
+        }
+
+        /* =========================================================
+           5. CLINICAL HERO CARD
+        ========================================================= */
+        .clinic-hero-card {
+            position: relative;
+            overflow: hidden;
+            background: var(--hero-grad);
+            border: 1px solid var(--border);
+            border-bottom: 3px solid var(--bevel);
+            border-radius: 22px;
+            padding: 20px 15px 19px;
+            box-shadow: var(--card-shadow);
+            margin-bottom: 12px;
+            text-align: center;
+        }
+        .hero-ecg-bg {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0.07;
+            pointer-events: none;
+            color: var(--primary);
+        }
+        .hero-content { position: relative; z-index: 2; }
+        .clinical-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            color: var(--primary-dark);
+            padding: 5px 13px;
+            border-radius: 999px;
+            font-family: 'Poppins', 'Hind', sans-serif;
+            font-size: 11px;
+            font-weight: 600;
+            box-shadow: 0 2px 6px var(--glow);
+            margin-bottom: 11px;
+        }
+        .clinic-hero-card h1 {
+            font-size: 19px;
+            font-weight: 700;
+            color: var(--text-main);
+            line-height: 1.32;
+            letter-spacing: -0.2px;
+            margin-bottom: 5px;
+        }
+        .clinic-hero-card p {
+            font-size: 13.5px;
+            color: var(--text-muted);
+            line-height: 1.48;
+            margin-bottom: 15px;
+        }
+        .cta-clinic-btn {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 12px 15px;
+            border-radius: 999px;
+            border: none;
+            background: linear-gradient(135deg, var(--accent) 0%, var(--primary) 100%);
+            color: #FFFFFF;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 3px 0 var(--primary-dark), 0 8px 20px var(--glow), inset 0 1.5px 1.5px rgba(255, 255, 255, 0.38);
+            transition: transform 0.12s ease, box-shadow 0.12s ease;
+        }
+        .cta-clinic-btn:active {
+            transform: translateY(2px);
+            box-shadow: 0 1px 0 var(--primary-dark), 0 4px 10px var(--glow);
+        }
+        .cta-free-tag {
+            background: #FFFFFF;
+            color: var(--primary-dark);
+            font-size: 11px;
+            font-weight: 700;
+            padding: 4px 11px;
+            border-radius: 999px;
+            white-space: nowrap;
+            box-shadow: 0 2px 5px rgba(15, 23, 42, 0.08);
+        }
+
+        .clinical-sec-head {
+            text-align: center;
+            margin: 16px 0 12px;
+        }
+        .clinical-sec-title {
+            font-family: 'Poppins', 'Hind', sans-serif;
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+        .clinical-sec-sub {
+            font-size: 12.5px;
+            font-weight: 500;
+            color: var(--primary-dark);
+            margin-top: 2px;
+        }
+
+        /* =========================================================
+           6. 5 TOOL CARDS WITH 72x72px 3D GLOSSY SVG ICONS
+        ========================================================= */
+        .tool-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 11px;
+        }
+        .tool-card-3d {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 12px 12px 10px;
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-bottom: 3px solid var(--primary);
+            border-radius: 20px;
+            box-shadow: var(--card-shadow);
+            cursor: pointer;
+            text-align: left;
+            transition: transform 0.14s ease, box-shadow 0.14s ease;
+        }
+        .tool-card-3d:active {
+            transform: translateY(2px);
+            box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+        }
+        .bevel-pink   { border-bottom-color: #F43F5E; }
+        .bevel-teal   { border-bottom-color: #0D9488; }
+        .bevel-orange { border-bottom-color: #F97316; }
+        .bevel-violet { border-bottom-color: #7C3AED; }
+        .bevel-blue   { border-bottom-color: #0284C7; }
+
+        .big-3d-ico-wrap {
+            width: 72px;
+            height: 72px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        .tool-meta { flex: 1; min-width: 0; }
+        .tool-meta h3 {
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--text-main);
+            line-height: 1.25;
+            margin-bottom: 3px;
+        }
+        .tool-meta p {
+            font-size: 12.2px;
+            color: var(--text-muted);
+            line-height: 1.42;
+        }
+        .tool-chev-circle {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: var(--primary-soft);
+            border: 1px solid var(--border);
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        /* =========================================================
+           7. HIGHLIGHTED GOVERNMENT HEALTH SCHEMES
+        ========================================================= */
+        .sarkari-highlight-box {
+            margin-top: 18px;
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--card-shadow);
+        }
+        .tricolour-strip {
+            height: 4px;
+            width: 100%;
+            background: linear-gradient(90deg, #FF9933 0%, #FF9933 33.3%, #FFFFFF 33.3%, #FFFFFF 66.6%, #138808 66.6%, #138808 100%);
+        }
+        .sarkari-inner { padding: 16px 12px 15px; background: var(--card-bg); }
+        .sarkari-top-row {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            margin-bottom: 12px;
+        }
+        .sarkari-ico-badge {
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            background: var(--primary-soft);
+            color: var(--primary-dark);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 8px;
+        }
+        .sarkari-heading { font-size: 16px; font-weight: 700; color: var(--text-main); line-height: 1.28; }
+        .sarkari-sub { font-size: 12.2px; color: var(--text-muted); margin-top: 2px; }
+        .sarkari-stats-row {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 6px;
+            margin-bottom: 12px;
+        }
+        .sarkari-stat-chip {
+            background: var(--soft-subtle);
+            border: 1px solid var(--border);
+            border-radius: 11px;
+            padding: 7px 4px;
+            text-align: center;
+            font-family: 'Poppins', 'Hind', sans-serif;
+            font-size: 10.2px;
+            font-weight: 700;
+            color: var(--primary-dark);
+        }
+        .clean-stack { display: flex; flex-direction: column; gap: 9px; }
+
+        .hi-scheme-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            overflow: hidden;
+        }
+        .hi-scheme-trigger {
+            width: 100%;
+            background: none;
+            border: none;
+            padding: 12px 13px;
+            text-align: left;
+            cursor: pointer;
+            display: block;
+        }
+        .hi-scheme-head {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 8px;
+            margin-bottom: 4px;
+        }
+        .hi-scheme-title {
+            font-family: 'Poppins', 'Hind', sans-serif;
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--text-main);
+            line-height: 1.32;
+        }
+        .hi-badge {
+            font-family: 'Poppins', 'Hind', sans-serif;
+            font-size: 10px;
+            font-weight: 700;
+            padding: 3px 8px;
+            border-radius: 999px;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+        .hb-green  { background: #DCFCE7; color: #15803D; }
+        .hb-teal   { background: #CCFBF1; color: #0F766E; }
+        .hb-amber  { background: #FEF3C7; color: #B45309; }
+        .hb-blue   { background: #DBEAFE; color: #1D4ED8; }
+        .hb-purple { background: #F3E8FF; color: #6D28D9; }
+
+        .hi-scheme-sum { font-size: 12.2px; color: var(--text-muted); line-height: 1.45; }
+        .hi-expand-hint {
+            margin-top: 6px;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            font-family: 'Poppins', 'Hind', sans-serif;
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--primary);
+        }
+        .hi-expand-hint svg { width: 13px; height: 13px; transition: transform 0.2s ease; }
+        .hi-scheme-card.open .hi-expand-hint svg { transform: rotate(180deg); }
+        .hi-scheme-body {
+            display: none;
+            padding: 10px 13px 12px;
+            background: var(--soft-subtle);
+            border-top: 1px dashed var(--border);
+            font-size: 12.2px;
+            color: var(--text-body);
+            line-height: 1.52;
+        }
+        .hi-scheme-card.open .hi-scheme-body { display: block; }
+
+        .sarkari-tip-strip {
+            margin-top: 12px;
+            background: #FFFBEB;
+            border: 1px solid #FDE68A;
+            border-radius: 12px;
+            padding: 10px 12px;
+            font-size: 11.8px;
+            color: #78350F;
+            line-height: 1.48;
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+        }
+
+        /* =========================================================
+           8. HELPLINES & CENTERED PRIVACY CARD
+        ========================================================= */
+        .helpline-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 9px;
+        }
+        .helpline-card {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px;
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-bottom: 2.5px solid var(--bevel);
+            border-radius: 15px;
+            text-decoration: none;
+            color: var(--text-main);
+            box-shadow: var(--card-shadow);
+            transition: transform 0.12s ease;
+        }
+        .helpline-card:active { transform: translateY(1.5px); }
+        .helpline-ico {
+            width: 38px;
+            height: 38px;
+            border-radius: 11px;
+            background: var(--primary-soft);
+            color: var(--primary-dark);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        .helpline-num { font-size: 16.5px; font-weight: 700; color: var(--text-main); line-height: 1.15; }
+        .helpline-lbl { font-size: 11.2px; color: var(--text-muted); font-weight: 500; }
+
+        .privacy-center-card {
+            margin-top: 18px;
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-bottom: 3px solid var(--bevel);
+            border-radius: 18px;
+            padding: 20px 16px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+            box-shadow: var(--card-shadow);
+        }
+        .privacy-ico {
+            width: 46px;
+            height: 46px;
+            border-radius: 14px;
+            background: var(--primary-soft);
+            color: var(--primary-dark);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 2px;
+        }
+        .privacy-center-card h4 { font-size: 15px; font-weight: 700; color: var(--text-main); }
+        .privacy-center-card p { font-size: 12.5px; color: var(--text-muted); line-height: 1.55; max-width: 350px; }
+
+        /* =========================================================
+           9. PREMIUM FOOTER + 5 INTERACTIVE FAQs
+        ========================================================= */
+        .clinic-footer {
+            margin-top: 20px;
+            background: var(--footer-grad);
+            border: 1px solid var(--border);
+            border-top: 2px solid var(--bevel);
+            border-radius: 22px;
+            padding: 22px 13px 20px;
+            text-align: center;
+            box-shadow: var(--card-shadow);
+        }
+        .footer-brand-block {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+            margin-bottom: 15px;
+        }
+        .footer-trust-row {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 6px;
+            margin-top: 6px;
+        }
+        .footer-trust-pill {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            color: var(--primary-dark);
+            font-family: 'Poppins', 'Hind', sans-serif;
+            font-size: 10.5px;
+            font-weight: 600;
+            padding: 4px 10px;
+            border-radius: 999px;
+        }
+        .faq-heading {
+            font-family: 'Poppins', 'Hind', sans-serif;
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--text-main);
+            margin: 14px 2px 10px;
+            text-align: left;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .faq-stack { display: flex; flex-direction: column; gap: 8px; text-align: left; }
+        .faq-item {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            overflow: hidden;
+        }
+        .faq-btn {
+            width: 100%;
+            background: none;
+            border: none;
+            padding: 12px 13px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            font-family: 'Poppins', 'Hind', sans-serif;
+            font-size: 12.2px;
+            font-weight: 600;
+            color: var(--text-main);
+            text-align: left;
+            cursor: pointer;
+        }
+        .faq-chev { width: 16px; height: 16px; color: var(--primary); flex-shrink: 0; transition: transform 0.2s ease; }
+        .faq-item.open .faq-chev { transform: rotate(180deg); }
+        .faq-ans {
+            display: none;
+            padding: 10px 13px 13px;
+            font-size: 12.2px;
+            color: var(--text-body);
+            line-height: 1.55;
+            border-top: 1px solid var(--border);
+            background: var(--soft-subtle);
+        }
+        .faq-item.open .faq-ans { display: block; }
+
+        .footer-disclaimer-box {
+            margin-top: 16px;
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 12px 13px;
+            text-align: center;
+            font-size: 11.5px;
+            color: var(--text-muted);
+            line-height: 1.52;
+        }
+        .footer-divider { height: 1px; background: var(--border); margin: 15px 0 11px; }
+        .footer-copy { font-size: 11.5px; font-weight: 500; color: var(--text-muted); }
+        .designer-credit {
+            margin-top: 6px;
+            font-family: 'Dancing Script', cursive;
+            font-size: 16px;
+            font-weight: 700;
+            color: #475569;
+            letter-spacing: 0.2px;
+        }
+
+        /* =========================================================
+           10. FORMS, STRICT VALIDATION & BUTTONS
+        ========================================================= */
+        .form-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-bottom: 3px solid var(--bevel);
+            border-radius: 20px;
+            padding: 18px 15px;
+            box-shadow: var(--card-shadow);
+        }
+        .form-hero { text-align: center; margin-bottom: 16px; }
+        .form-hero h2 { font-size: 17px; font-weight: 700; color: var(--text-main); line-height: 1.3; }
+        .form-hero p { font-size: 12.5px; color: var(--text-muted); margin-top: 4px; }
+        .field-group { margin-bottom: 13px; }
+        .field-group label {
+            display: block;
+            font-family: 'Poppins', 'Hind', sans-serif;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-body);
+            margin-bottom: 6px;
+        }
+        .field-input {
+            width: 100%;
+            padding: 11px 13px;
+            border-radius: 12px;
+            border: 1.5px solid var(--border);
+            background: var(--card-bg);
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-main);
+            outline: none;
+            transition: border-color 0.15s, box-shadow 0.15s;
+        }
+        .field-input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px var(--glow);
+        }
+
+        .unit-toggle-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6px;
+            background: var(--soft-subtle);
+            padding: 4px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            margin-bottom: 10px;
+        }
+        .unit-btn {
+            padding: 7px 10px;
+            border-radius: 9px;
+            border: none;
+            background: transparent;
+            color: var(--text-muted);
+            font-family: 'Poppins', 'Hind', sans-serif;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .unit-btn.active {
+            background: var(--card-bg);
+            color: var(--primary-dark);
+            box-shadow: 0 2px 6px rgba(15, 23, 42, 0.06);
+        }
+        .ft-in-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+
+        .inline-warn {
+            display: none;
+            align-items: flex-start;
+            gap: 8px;
+            background: #FEF2F2;
+            border: 1.5px solid #FCA5A5;
+            color: #B91C1C;
+            padding: 10px 12px;
+            border-radius: 12px;
+            font-size: 12.2px;
+            font-weight: 600;
+            line-height: 1.45;
+            margin-bottom: 13px;
+        }
+        .inline-warn.show { display: flex; }
+
+        .btn-submit {
+            width: 100%;
+            padding: 13px;
+            border-radius: 13px;
+            border: none;
+            background: linear-gradient(135deg, var(--accent), var(--primary));
+            color: #FFFFFF;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 4px 12px var(--glow);
+            transition: transform 0.12s ease;
+        }
+        .btn-submit:active { transform: scale(0.985); }
+
+        .btn-reset {
+            width: 100%;
+            margin-top: 10px;
+            padding: 12px;
+            border-radius: 13px;
+            border: 1.5px solid var(--border);
+            background: var(--card-bg);
+            color: var(--primary-dark);
+            font-family: 'Poppins', 'Hind', sans-serif;
+            font-size: 13.5px;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 2px 5px rgba(15, 23, 42, 0.03);
+        }
+        .btn-reset:active { background: var(--soft-subtle); }
+
+        /* =========================================================
+           11. UNIFIED LIGHT CLINIC OUTPUT CARDS (NO PRINT/SAVE)
+        ========================================================= */
+        .uni-hero {
+            background: var(--hero-grad);
+            border: 1px solid var(--border);
+            border-bottom: 3px solid var(--bevel);
+            border-radius: 20px;
+            padding: 18px 15px 16px;
+            text-align: center;
+            margin-bottom: 12px;
+            box-shadow: var(--card-shadow);
+        }
+        .uni-hero-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--text-main);
+            letter-spacing: -0.3px;
+            line-height: 1.25;
+        }
+        .uni-hero-sub { font-size: 13px; color: var(--text-muted); margin-top: 4px; }
+        .uni-status-pill {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: 8px;
+            background: var(--primary-soft);
+            border: 1px solid var(--border);
+            color: var(--primary-dark);
+            font-family: 'Poppins', 'Hind', sans-serif;
+            font-size: 11.5px;
+            font-weight: 600;
+            padding: 4px 12px;
+            border-radius: 999px;
+        }
+        .uni-prog-track {
+            width: 100%;
+            height: 8px;
+            background: var(--primary-soft);
+            border-radius: 999px;
+            overflow: hidden;
+            margin-top: 12px;
+        }
+        .uni-prog-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--accent), var(--primary));
+            border-radius: 999px;
+            transition: width 0.35s ease;
+        }
+
+        .fruit-halo {
+            width: 84px;
+            height: 84px;
+            margin: 0 auto 10px;
+            border-radius: 50%;
+            background: var(--card-bg);
+            border: 1.5px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 14px var(--glow);
+        }
+        .baby-size-box {
+            margin-top: 12px;
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 11px 12px;
+            text-align: center;
+        }
+        .baby-size-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 6px;
+            margin-bottom: 8px;
+        }
+        .baby-stat-cell {
+            background: var(--soft-subtle);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 6px 4px;
+        }
+        .baby-stat-lbl { font-size: 10.5px; color: var(--text-muted); font-weight: 600; }
+        .baby-stat-val {
+            font-family: 'Poppins', 'Hind', sans-serif;
+            font-size: 12.2px;
+            font-weight: 700;
+            color: var(--primary-dark);
+            margin-top: 2px;
+        }
+        .est-disclaimer {
+            background: #FFFBEB;
+            border: 1px solid #FDE68A;
+            border-radius: 10px;
+            padding: 8px 10px;
+            font-size: 11.2px;
+            color: #78350F;
+            line-height: 1.46;
+            text-align: left;
+            display: flex;
+            align-items: flex-start;
+            gap: 7px;
+        }
+
+        .uni-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+        .uni-metric {
+            background: #FFFFFF;
+            border: 1px solid #E2ECEF;
+            border-radius: 16px;
+            padding: 14px 13px;
+            box-shadow: 0 2px 8px rgba(15, 23, 42, 0.035);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+        }
+        .uni-m-ico {
+            width: 36px;
+            height: 36px;
+            border-radius: 11px;
+            background: var(--primary-soft);
+            color: var(--primary-dark);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 10px;
+            flex-shrink: 0;
+        }
+        .uni-m-ico.ico-teal    { background: #CCFBF1; color: #0F766E; }
+        .uni-m-ico.ico-emerald { background: #DCFCE7; color: #15803D; }
+        .uni-m-ico.ico-rose    { background: #FFE4E6; color: #BE123C; }
+        .uni-m-ico.ico-indigo  { background: #E0E7FF; color: #4338CA; }
+        .uni-m-ico.ico-amber   { background: #FEF3C7; color: #B45309; }
+
+        .uni-m-lbl { font-size: 11.5px; font-weight: 600; color: #64748B; margin-bottom: 4px; line-height: 1.3; }
+        .uni-m-val { font-size: 14.5px; font-weight: 700; color: #0F172A; line-height: 1.3; }
+
+        .countdown-bar {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 11px 14px;
+            text-align: center;
+            font-family: 'Poppins', 'Hind', sans-serif;
+            font-size: 12.5px;
+            font-weight: 600;
+            color: var(--primary-dark);
+            margin-bottom: 12px;
+            box-shadow: var(--card-shadow);
+        }
+
+        .uni-detail {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 15px 14px;
+            margin-bottom: 12px;
+            box-shadow: var(--card-shadow);
+        }
+        .uni-detail-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            margin-bottom: 11px;
+        }
+        .uni-detail-title-wrap { display: flex; align-items: center; gap: 8px; }
+        .uni-detail-title-wrap svg { width: 18px; height: 18px; color: var(--primary); flex-shrink: 0; }
+        .uni-detail-title-wrap h4 { font-size: 14px; font-weight: 700; color: var(--text-main); }
+
+        .cal-nav-row { display: inline-flex; align-items: center; gap: 7px; }
+        .cal-nav-btn {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            border: 1px solid #CBD5E1;
+            background: #FFFFFF;
+            color: #0F172A;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 1px 4px rgba(15, 23, 42, 0.05);
+            transition: background 0.14s ease, transform 0.12s ease;
+        }
+        .cal-nav-btn:active { background: var(--primary-soft); transform: scale(0.93); }
+
+        .inner-sub-card {
+            background: var(--soft-subtle);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 11px 12px;
+            margin-bottom: 8px;
+        }
+        .inner-sub-card:last-child { margin-bottom: 0; }
+
+        .kv-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            padding: 7px 0;
+            border-bottom: 1px dashed #E2E8F0;
+            font-size: 12.2px;
+        }
+        .kv-row:last-child { border-bottom: none; padding-bottom: 0; }
+        .kv-left { display: inline-flex; align-items: center; gap: 7px; color: var(--text-muted); font-weight: 600; }
+        .kv-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+        .kv-val {
+            font-family: 'Poppins', 'Hind', sans-serif;
+            color: var(--text-main);
+            font-weight: 600;
+            text-align: right;
+            font-size: 12px;
+        }
+
+        .tip-list { display: flex; flex-direction: column; gap: 8px; }
+        .tip-row {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            background: var(--soft-subtle);
+            border: 1px solid var(--border);
+            border-radius: 11px;
+            padding: 9px 11px;
+        }
+        .tip-num {
+            width: 21px;
+            height: 21px;
+            border-radius: 50%;
+            background: var(--card-bg);
+            color: var(--primary-dark);
+            border: 1px solid var(--border);
+            font-family: 'Poppins', sans-serif;
+            font-size: 11px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            margin-top: 1px;
+        }
+        .tip-txt { font-size: 12.4px; color: var(--text-body); line-height: 1.5; }
+
+        /* Milestones Timeline */
+        .ms-timeline-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 9px 11px;
+            background: var(--soft-subtle);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            margin-bottom: 7px;
+        }
+        .ms-timeline-item:last-child { margin-bottom: 0; }
+        .ms-tl-name { font-family: 'Poppins', 'Hind', sans-serif; font-size: 12.5px; font-weight: 700; color: var(--text-main); }
+        .ms-tl-date { font-size: 11.6px; color: var(--text-muted); margin-top: 1px; }
+        .ms-status-done {
+            background: #DCFCE7;
+            color: #15803D;
+            font-family: 'Poppins', 'Hind', sans-serif;
+            font-size: 10.5px;
+            font-weight: 700;
+            padding: 3px 9px;
+            border-radius: 999px;
+            white-space: nowrap;
+        }
+        .ms-status-up {
+            background: var(--primary-soft);
+            color: var(--primary-dark);
+            font-family: 'Poppins', 'Hind', sans-serif;
+            font-size: 10.5px;
+            font-weight: 700;
+            padding: 3px 9px;
+            border-radius: 999px;
+            white-space: nowrap;
+        }
+
+        /* Squircle Color-Coded Calendar */
+        .cal-week-bar {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            background: #F1F5F9;
+            border-radius: 10px;
+            padding: 7px 4px;
+            margin-bottom: 8px;
+            text-align: center;
+        }
+        .cal-head { font-family: 'Poppins', 'Hind', sans-serif; font-size: 11.2px; font-weight: 700; color: #475569; }
+        .cal-head.sun { color: #E11D48; }
+        .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; text-align: center; }
+        .cal-day {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            border-radius: 12px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Poppins', sans-serif;
+            font-size: 13px;
+            font-weight: 600;
+            color: #0F172A;
+            background: transparent;
+        }
+        .cal-day.per { background: #FFE4E6; color: #BE123C; border: 1.5px solid #FDA4AF; font-weight: 700; }
+        .cal-day.fert { background: #DCFCE7; color: #15803D; border: 1.5px solid #86EFAC; font-weight: 700; }
+        .cal-day.ov {
+            background: linear-gradient(135deg, #14B8A6, #0F766E);
+            color: #FFFFFF;
+            font-weight: 700;
+            box-shadow: 0 4px 10px rgba(15, 118, 110, 0.24);
+        }
+        .cal-day.ov::after {
+            content: "";
+            position: absolute;
+            top: 4px;
+            right: 4px;
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            background: #FFFFFF;
+        }
+        .cal-day.pms { background: #FEF3C7; color: #B45309; border: 1.5px solid #FCD34D; font-weight: 700; }
+        .cal-day.today-mark { box-shadow: inset 0 0 0 2px #0F172A; }
+        .cal-day.today-mark::before {
+            content: "";
+            position: absolute;
+            bottom: 4px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 4px;
+            height: 4px;
+            border-radius: 50%;
+            background: #0F172A;
+        }
+        .cal-day.ov.today-mark::before { background: #FFFFFF; }
+        .cal-legend {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 8px 12px;
+            margin-top: 14px;
+            padding: 11px 12px;
+            background: #F8FAFC;
+            border: 1px solid #E2E8F0;
+            border-radius: 12px;
+            font-size: 11.4px;
+            color: #334155;
+            font-weight: 600;
+        }
+        .legend-it { display: inline-flex; align-items: center; gap: 7px; }
+        .legend-sq { width: 10px; height: 10px; border-radius: 50%; display: inline-block; flex-shrink: 0; }
+
+        /* Pregnancy Week Scroller */
+        .week-scroller {
+            display: flex;
+            gap: 7px;
+            overflow-x: auto;
+            padding: 2px 2px 10px;
+            scrollbar-width: none;
+        }
+        .week-scroller::-webkit-scrollbar { display: none; }
+        .week-pill {
+            min-width: 44px;
+            height: 36px;
+            padding: 0 9px;
+            border-radius: 11px;
+            border: 1px solid var(--border);
+            background: var(--soft-subtle);
+            color: var(--text-body);
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+        .week-pill.active { background: var(--primary); color: #FFFFFF; border-color: var(--primary); }
+        .milestone-card {
+            background: var(--soft-subtle);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 13px 12px;
+            margin-top: 4px;
+        }
+        .ms-top-flex { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+        .ms-fruit-mini {
+            width: 58px;
+            height: 58px;
+            border-radius: 14px;
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        .ms-info-block {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 9px 11px;
+            margin-top: 7px;
+            font-size: 12.2px;
+            color: var(--text-body);
+            line-height: 1.5;
+        }
+        .ms-info-block strong {
+            color: var(--primary-dark);
+            display: block;
+            margin-bottom: 2px;
+            font-family: 'Poppins', 'Hind', sans-serif;
+            font-size: 11.8px;
+        }
+
+        /* BMI Visual Scale */
+        .bmi-scale {
+            position: relative;
+            height: 9px;
+            border-radius: 999px;
+            display: grid;
+            grid-template-columns: 18.5fr 6.5fr 5fr 10fr;
+            gap: 2px;
+            margin-top: 14px;
+        }
+        .bmi-seg { height: 100%; border-radius: 999px; }
+        .bmi-pin {
+            position: absolute;
+            top: -4px;
+            width: 17px;
+            height: 17px;
+            border-radius: 50%;
+            background: #FFFFFF;
+            border: 3px solid #0F172A;
+            transform: translateX(-50%);
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+        }
+        .bmi-scale-lbls {
+            display: flex;
+            justify-content: space-between;
+            font-size: 10.5px;
+            font-weight: 600;
+            color: var(--text-muted);
+            margin-top: 6px;
+        }
+
+        /* Family Planning Category Tabs & Comparison Table */
+        .fp-tabs-row {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 6px;
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            padding: 5px;
+            border-radius: 14px;
+            margin-bottom: 12px;
+            box-shadow: var(--card-shadow);
+        }
+        .fp-tab-btn {
+            padding: 8px 6px;
+            border-radius: 10px;
+            border: none;
+            background: transparent;
+            color: var(--text-muted);
+            font-family: 'Poppins', 'Hind', sans-serif;
+            font-size: 11.5px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.15s, color 0.15s;
+        }
+        .fp-tab-btn.active { background: var(--primary-soft); color: var(--primary-dark); font-weight: 700; }
+        .fp-table-wrap {
+            overflow-x: auto;
+            border-radius: 14px;
+            border: 1px solid var(--border);
+            background: var(--card-bg);
+        }
+        .fp-table { width: 100%; border-collapse: collapse; font-size: 11.8px; text-align: left; }
+        .fp-table th, .fp-table td { padding: 9px 10px; border-bottom: 1px solid var(--border); }
+        .fp-table th {
+            background: var(--primary-soft);
+            color: var(--primary-dark);
+            font-family: 'Poppins', 'Hind', sans-serif;
+            font-weight: 700;
+        }
+        .fp-table tr:last-child td { border-bottom: none; }
+
+        .scheme-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 15px;
+            padding: 13px;
+            box-shadow: var(--card-shadow);
+        }
+        .scheme-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 4px;
+        }
+        .scheme-name { font-family: 'Poppins', 'Hind', sans-serif; font-size: 13.5px; font-weight: 700; color: var(--text-main); }
+        .soft-badge {
+            font-family: 'Poppins', 'Hind', sans-serif;
+            font-size: 10.5px;
+            font-weight: 600;
+            padding: 2px 8px;
+            border-radius: 999px;
+            background: var(--primary-soft);
+            color: var(--primary-dark);
+            white-space: nowrap;
+        }
+        .scheme-desc { font-size: 12.2px; color: var(--text-muted); line-height: 1.48; }
+
+        /* =========================================================
+           12. ALWAYS-COLORFUL 5-TAB BOTTOM NAVIGATION (z-index: 999)
+        ========================================================= */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100%;
+            max-width: 480px;
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-top: 1px solid var(--border);
+            box-shadow: 0 -4px 16px rgba(15, 23, 42, 0.06);
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            padding: 6px 6px calc(10px + env(safe-area-inset-bottom, 0px));
+            z-index: 999;
+        }
+        .nav-btn {
+            position: relative;
+            background: none;
+            border: none;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 3px;
+            padding: 6px 2px;
+            border-radius: 12px;
+            cursor: pointer;
+            color: var(--text-muted);
+            font-family: 'Poppins', 'Hind', sans-serif;
+            font-size: 10px;
+            font-weight: 600;
+            transition: background 0.15s ease, color 0.15s ease;
+        }
+        .nav-btn svg, .nav-btn span { pointer-events: none; }
+        .nav-btn.active { background: var(--primary-soft); color: var(--primary-dark); font-weight: 700; }
+        .nav-btn.active::before {
+            content: "";
+            position: absolute;
+            top: -6px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 24px;
+            height: 3px;
+            border-radius: 0 0 4px 4px;
+            background: var(--primary);
+        }
+
+        /* =========================================================
+           13. QUICK CHECK MODAL (ALL 5 TOOLS) & TOAST
+        ========================================================= */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.42);
+            backdrop-filter: blur(3px);
+            z-index: 2000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 14px;
+        }
+        .modal-backdrop.open { display: flex; }
+        .modal-box {
+            width: 100%;
+            max-width: 390px;
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 22px;
+            padding: 18px 16px;
+            box-shadow: 0 18px 40px rgba(15, 23, 42, 0.18);
+        }
+        .modal-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 12px;
+        }
+        .modal-head h3 { font-size: 16px; font-weight: 700; color: var(--text-main); }
+        .modal-close {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            border: none;
+            background: var(--primary-soft);
+            color: var(--primary-dark);
+            font-size: 20px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .qm-tool-list { display: flex; flex-direction: column; gap: 8px; }
+        .qm-tool-btn {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 11px 13px;
+            border-radius: 13px;
+            border: 1px solid var(--border);
+            background: var(--soft-subtle);
+            color: var(--text-main);
+            font-family: 'Poppins', 'Hind', sans-serif;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            text-align: left;
+            transition: background 0.14s ease;
+        }
+        .qm-tool-btn:active { background: var(--primary-soft); }
+        .qm-tool-sub { display: block; font-family: 'Hind', sans-serif; font-size: 11.5px; font-weight: 500; color: var(--text-muted); }
+
+        .toast-msg {
+            position: fixed;
+            top: 14px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #0F172A;
+            color: #FFFFFF;
+            padding: 8px 16px;
+            border-radius: 999px;
+            font-family: 'Poppins', 'Hind', sans-serif;
+            font-size: 12px;
+            font-weight: 600;
+            z-index: 3000;
+            display: none;
+            box-shadow: 0 8px 20px rgba(15, 23, 42, 0.2);
+        }
+        .toast-msg.show { display: block; }
+    </style>
+</head>
+<body>
+
+<div class="app-shell">
+    <div id="toast-msg" class="toast-msg" role="status"></div>
+
+    <!-- =========================================================
+         STRICT 3-COLUMN GRID STICKY HEADER
+    ========================================================= -->
+    <header class="app-header">
+        <div class="header-spacer" aria-hidden="true"></div>
+
+        <button type="button" class="brand-center-btn" id="brand-home-btn" aria-label="होम पर जाएं">
+            <div class="brand-row">
+                <div class="brand-logo-badge">
+                    <!-- Minimalist Mother & Child (Maa-Shishu) SVG Logo -->
+                    <svg width="23" height="23" viewBox="0 0 24 24" fill="none">
+                        <circle cx="9.5" cy="6.2" r="2.7" fill="#FFFFFF"/>
+                        <circle cx="15.8" cy="10.2" r="2.1" fill="#FFFFFF" opacity="0.92"/>
+                        <path d="M4.8 19.6C4.8 14.3 7.1 10.8 10.5 10.8C12.8 10.8 14.2 12.2 15.1 13.6C16.2 13 17.9 13.3 18.8 14.7C19.5 16 18.9 18.5 16.6 19.6H4.8Z" fill="#FFFFFF"/>
+                    </svg>
+                </div>
+                <div class="brand-name">
+                    <span class="brand-w-maa">Maa</span>
+                    <span class="brand-w-ka">ka</span>
+                    <span class="brand-w-safar">safar</span>
+                    <svg class="brand-flourish" viewBox="0 0 120 10" fill="none" preserveAspectRatio="none"><path d="M2 7.5C34 2 86 1.5 118 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+                    <svg class="brand-sparkle" width="9" height="9" viewBox="0 0 12 12" fill="none"><path d="M6 0.5L7.3 4.7L11.5 6L7.3 7.3L6 11.5L4.7 7.3L0.5 6L4.7 4.7L6 0.5Z" fill="currentColor"/></svg>
+                </div>
+            </div>
+            <div class="brand-tagline">माँ का सफर — हर कदम पर आपके साथ</div>
+        </button>
+
+        <div class="theme-btn-wrap">
+            <button type="button" class="theme-btn" id="theme-toggle-btn" aria-label="थीम बदलें">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="13.5" cy="6.5" r=".8" fill="currentColor"/>
+                    <circle cx="17.5" cy="10.5" r=".8" fill="currentColor"/>
+                    <circle cx="8.5" cy="7.5" r=".8" fill="currentColor"/>
+                    <circle cx="6.5" cy="12.5" r=".8" fill="currentColor"/>
+                    <path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.9 0 1.6-.7 1.6-1.6 0-.4-.2-.8-.4-1.1-.3-.3-.4-.7-.4-1.1 0-.9.7-1.6 1.6-1.6H16c3.3 0 6-2.7 6-6 0-5-4.5-8.6-10-8.6Z"/>
+                </svg>
+            </button>
+        </div>
+    </header>
+
+    <!-- 4 Light Clinic Themes Popover -->
+    <div id="theme-popover" class="theme-popover">
+        <div class="theme-pop-lbl">लाइट क्लिनिक थीम चुनें</div>
+        <button type="button" class="theme-opt active" data-set-theme="aqua"><span class="theme-swatch" style="background:#0F766E;"></span>Light Clinic Aqua</button>
+        <button type="button" class="theme-opt" data-set-theme="blue"><span class="theme-swatch" style="background:#1D4ED8;"></span>Soft Hospital Blue</button>
+        <button type="button" class="theme-opt" data-set-theme="rose"><span class="theme-swatch" style="background:#BE123C;"></span>Gentle Maternity Rose</button>
+        <button type="button" class="theme-opt" data-set-theme="mint"><span class="theme-swatch" style="background:#047857;"></span>Airy Mint Care</button>
+    </div>
+
+    <!-- =========================================================
+         VIEW 1: HOME SCREEN
+    ========================================================= -->
+    <main id="view-home" class="view-section active">
+        <div class="clinic-hero-card">
+            <svg class="hero-ecg-bg" viewBox="0 0 420 180" preserveAspectRatio="none" fill="none">
+                <path d="M0 95 H90 L110 55 L132 135 L155 32 L178 125 L196 95 H265 L282 70 L298 118 L314 95 H420" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <div class="hero-content">
+                <div class="clinical-badge">✦ विश्वसनीय • सुरक्षित • 100% निःशुल्क</div>
+                <h1>महिलाओं के लिए प्रजनन एवं गर्भावस्था ट्रैकर</h1>
+                <p>भारतीय महिलाओं के लिए बनाया गया विश्वसनीय स्वास्थ्य साथी</p>
+                <button type="button" class="cta-clinic-btn" id="open-quick-modal-btn">
+                    <span>बिल्कुल फ्री में अभी चेक करें</span>
+                    <span class="cta-free-tag">100% मुफ़्त</span>
+                </button>
+            </div>
+        </div>
+
+        <div class="clinical-sec-head">
+            <div class="clinical-sec-title">स्वास्थ्य एवं ट्रैकिंग टूल्स</div>
+            <div class="clinical-sec-sub">सटीक गणना और सरल क्लिनिकल मार्गदर्शन</div>
+        </div>
+
+        <!-- 5 TOOL CARDS WITH 72x72px 3D GLOSSY SVG ICONS -->
+        <div class="tool-stack">
+            <!-- 1. Fertility Tracker -->
+            <button type="button" class="tool-card-3d bevel-pink" data-open-view="fertility">
+                <div class="big-3d-ico-wrap">
+                    <svg width="72" height="72" viewBox="0 0 80 80" fill="none">
+                        <defs>
+                            <linearGradient id="gFertBg" x1="10" y1="6" x2="70" y2="74" gradientUnits="userSpaceOnUse">
+                                <stop offset="0%" stop-color="#FB7185"/>
+                                <stop offset="52%" stop-color="#F43F5E"/>
+                                <stop offset="100%" stop-color="#E11D48"/>
+                            </linearGradient>
+                            <linearGradient id="gFertGl" x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.52"/>
+                                <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+                            </linearGradient>
+                            <radialGradient id="gFertPrl" cx="35%" cy="30%" r="70%">
+                                <stop offset="0%" stop-color="#FFFBEB"/>
+                                <stop offset="55%" stop-color="#FDE68A"/>
+                                <stop offset="100%" stop-color="#F59E0B"/>
+                            </radialGradient>
+                            <filter id="fFertDs" x="-14%" y="-10%" width="128%" height="132%">
+                                <feDropShadow dx="0" dy="5" stdDeviation="3.5" flood-color="#E11D48" flood-opacity="0.26"/>
+                            </filter>
+                        </defs>
+                        <rect filter="url(#fFertDs)" x="8" y="6" width="64" height="64" rx="20" fill="url(#gFertBg)"/>
+                        <rect x="9.5" y="7.5" width="61" height="61" rx="18.5" stroke="#FFFFFF" stroke-opacity="0.35" stroke-width="1.5"/>
+                        <path d="M16 10H64C67.5 10 70 12.5 70 16V26C56 32 24 32 10 26V16C10 12.5 12.5 10 16 10Z" fill="url(#gFertGl)"/>
+                        <path d="M26 21L27.2 23.8L30 25L27.2 26.2L26 29L24.8 26.2L22 25L24.8 23.8L26 21Z" fill="#FEF08A"/>
+                        <path d="M54 19L54.9 21.1L57 22L54.9 22.9L54 25L53.1 22.9L51 22L53.1 21.1L54 19Z" fill="#FFFFFF" opacity="0.92"/>
+                        <path d="M40 24C44.8 29.5 46 36.2 40 42.5C34 36.2 35.2 29.5 40 24Z" fill="#FFFFFF" opacity="0.95"/>
+                        <path d="M23 41C28.2 36.5 34.8 37.5 39.2 44.2C32.2 46.8 26.2 45.8 23 41Z" fill="#FFE4E6"/>
+                        <path d="M57 41C51.8 36.5 45.2 37.5 40.8 44.2C47.8 46.8 53.8 45.8 57 41Z" fill="#FFE4E6"/>
+                        <path d="M27.5 49.5C33.5 45.5 46.5 45.5 52.5 49.5C47.5 54.5 32.5 54.5 27.5 49.5Z" fill="#FFFFFF" opacity="0.95"/>
+                        <circle cx="40" cy="40.5" r="7.2" fill="url(#gFertPrl)" stroke="#FFFFFF" stroke-width="2"/>
+                        <circle cx="38" cy="38.5" r="2" fill="#FFFFFF" opacity="0.85"/>
+                    </svg>
+                </div>
+                <div class="tool-meta">
+                    <h3>प्रजनन ट्रैकर</h3>
+                    <p>ओव्यूलेशन तारीख, 6-दिन की फर्टाइल विंडो और कैलेंडर जानें</p>
+                </div>
+                <div class="tool-chev-circle"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg></div>
+            </button>
+
+            <!-- 2. Pregnancy Calculator -->
+            <button type="button" class="tool-card-3d bevel-teal" data-open-view="pregnancy">
+                <div class="big-3d-ico-wrap">
+                    <svg width="72" height="72" viewBox="0 0 80 80" fill="none">
+                        <defs>
+                            <linearGradient id="gPregBg" x1="10" y1="6" x2="70" y2="74" gradientUnits="userSpaceOnUse">
+                                <stop offset="0%" stop-color="#2DD4BF"/>
+                                <stop offset="50%" stop-color="#0D9488"/>
+                                <stop offset="100%" stop-color="#0F766E"/>
+                            </linearGradient>
+                            <linearGradient id="gPregGl" x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.52"/>
+                                <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+                            </linearGradient>
+                            <filter id="fPregDs" x="-14%" y="-10%" width="128%" height="132%">
+                                <feDropShadow dx="0" dy="5" stdDeviation="3.5" flood-color="#0D9488" flood-opacity="0.26"/>
+                            </filter>
+                        </defs>
+                        <rect filter="url(#fPregDs)" x="8" y="6" width="64" height="64" rx="20" fill="url(#gPregBg)"/>
+                        <rect x="9.5" y="7.5" width="61" height="61" rx="18.5" stroke="#FFFFFF" stroke-opacity="0.35" stroke-width="1.5"/>
+                        <path d="M16 10H64C67.5 10 70 12.5 70 16V26C56 32 24 32 10 26V16C10 12.5 12.5 10 16 10Z" fill="url(#gPregGl)"/>
+                        <circle cx="37.5" cy="23.5" r="5.3" fill="#FFFFFF"/>
+                        <path d="M32.8 22.8C30.5 23.8 29.8 26.8 31.2 28.8" stroke="#CCFBF1" stroke-width="2.2" stroke-linecap="round"/>
+                        <path d="M32.5 31.5C35.2 29.8 40.2 30.2 42.5 33.4C44.5 36.2 48.2 38.4 49.5 43.2C50.9 48.4 47.4 54.4 41.2 55.6L32.2 55.6C30.6 55.6 29.8 54.2 30.2 52.4C31.2 47.5 29.6 39.2 31.2 33.8C31.5 32.8 31.9 32 32.5 31.5Z" fill="#FFFFFF"/>
+                        <path d="M36 37.5C36.8 41.2 39.2 43.5 43.5 44.2" stroke="#0F766E" stroke-width="2.3" stroke-linecap="round" opacity="0.45"/>
+                        <path d="M43 49.2C43 49.2 38.6 46.5 38.6 43.7C38.6 42.3 39.7 41.3 41 41.3C41.8 41.3 42.5 41.7 43 42.4C43.5 41.7 44.2 41.3 45 41.3C46.3 41.3 47.4 42.3 47.4 43.7C47.4 46.5 43 49.2 43 49.2Z" fill="#F43F5E"/>
+                    </svg>
+                </div>
+                <div class="tool-meta">
+                    <h3>गर्भावस्था कैलकुलेटर</h3>
+                    <p>संभावित डिलीवरी (EDD), 1–40 सप्ताह फ्रूट आकार और पूरी गाइड</p>
+                </div>
+                <div class="tool-chev-circle"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg></div>
+            </button>
+
+            <!-- 3. Period Tracker -->
+            <button type="button" class="tool-card-3d bevel-orange" data-open-view="period">
+                <div class="big-3d-ico-wrap">
+                    <svg width="72" height="72" viewBox="0 0 80 80" fill="none">
+                        <defs>
+                            <linearGradient id="gPerBg" x1="10" y1="6" x2="70" y2="74" gradientUnits="userSpaceOnUse">
+                                <stop offset="0%" stop-color="#FB923C"/>
+                                <stop offset="50%" stop-color="#F97316"/>
+                                <stop offset="100%" stop-color="#EA580C"/>
+                            </linearGradient>
+                            <linearGradient id="gPerGl" x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.52"/>
+                                <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+                            </linearGradient>
+                            <linearGradient id="gPerDrp" x1="40" y1="33" x2="40" y2="55" gradientUnits="userSpaceOnUse">
+                                <stop offset="0%" stop-color="#FB7185"/>
+                                <stop offset="100%" stop-color="#BE123C"/>
+                            </linearGradient>
+                            <filter id="fPerDs" x="-14%" y="-10%" width="128%" height="132%">
+                                <feDropShadow dx="0" dy="5" stdDeviation="3.5" flood-color="#EA580C" flood-opacity="0.26"/>
+                            </filter>
+                        </defs>
+                        <rect filter="url(#fPerDs)" x="8" y="6" width="64" height="64" rx="20" fill="url(#gPerBg)"/>
+                        <rect x="9.5" y="7.5" width="61" height="61" rx="18.5" stroke="#FFFFFF" stroke-opacity="0.35" stroke-width="1.5"/>
+                        <path d="M16 10H64C67.5 10 70 12.5 70 16V26C56 32 24 32 10 26V16C10 12.5 12.5 10 16 10Z" fill="url(#gPerGl)"/>
+                        <rect x="22" y="24" width="36" height="31" rx="6.5" fill="#FFFFFF"/>
+                        <rect x="29" y="18.5" width="4.5" height="9" rx="2.2" fill="#FFFFFF"/>
+                        <rect x="46.5" y="18.5" width="4.5" height="9" rx="2.2" fill="#FFFFFF"/>
+                        <rect x="22" y="31" width="36" height="3" fill="#EA580C" opacity="0.85"/>
+                        <circle cx="29" cy="40" r="2.6" fill="#FDBA74"/>
+                        <circle cx="51" cy="40" r="2.6" fill="#FED7AA"/>
+                        <path d="M40 34.5C40 34.5 31.5 43.2 31.5 49.2C31.5 53.9 35.3 57.5 40 57.5C44.7 57.5 48.5 53.9 48.5 49.2C48.5 43.2 40 34.5 40 34.5Z" fill="url(#gPerDrp)" stroke="#FFFFFF" stroke-width="2"/>
+                        <path d="M36.5 48.2C36.5 45.8 38.2 43.2 39.2 41.8" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" opacity="0.8"/>
+                    </svg>
+                </div>
+                <div class="tool-meta">
+                    <h3>पीरियड ट्रैकर एवं कैलेंडर</h3>
+                    <p>चक्र फेज़, अगले 3 महीनों का शेड्यूल और संभावित PMS दिन</p>
+                </div>
+                <div class="tool-chev-circle"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg></div>
+            </button>
+
+            <!-- 4. Weight & BMI Guide -->
+            <button type="button" class="tool-card-3d bevel-violet" data-open-view="bmi">
+                <div class="big-3d-ico-wrap">
+                    <svg width="72" height="72" viewBox="0 0 80 80" fill="none">
+                        <defs>
+                            <linearGradient id="gBmiBg" x1="10" y1="6" x2="70" y2="74" gradientUnits="userSpaceOnUse">
+                                <stop offset="0%" stop-color="#A78BFA"/>
+                                <stop offset="50%" stop-color="#8B5CF6"/>
+                                <stop offset="100%" stop-color="#7C3AED"/>
+                            </linearGradient>
+                            <linearGradient id="gBmiGl" x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.52"/>
+                                <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+                            </linearGradient>
+                            <filter id="fBmiDs" x="-14%" y="-10%" width="128%" height="132%">
+                                <feDropShadow dx="0" dy="5" stdDeviation="3.5" flood-color="#7C3AED" flood-opacity="0.26"/>
+                            </filter>
+                        </defs>
+                        <rect filter="url(#fBmiDs)" x="8" y="6" width="64" height="64" rx="20" fill="url(#gBmiBg)"/>
+                        <rect x="9.5" y="7.5" width="61" height="61" rx="18.5" stroke="#FFFFFF" stroke-opacity="0.35" stroke-width="1.5"/>
+                        <path d="M16 10H64C67.5 10 70 12.5 70 16V26C56 32 24 32 10 26V16C10 12.5 12.5 10 16 10Z" fill="url(#gBmiGl)"/>
+                        <rect x="21" y="20" width="38" height="38" rx="10" fill="#FFFFFF"/>
+                        <path d="M29 31.5A11 11 0 0 1 51 31.5Z" fill="#EDE9FE" stroke="#7C3AED" stroke-width="1.6"/>
+                        <path d="M40 31.5L45.2 25.2" stroke="#4C1D95" stroke-width="2.4" stroke-linecap="round"/>
+                        <circle cx="40" cy="31.5" r="2.2" fill="#7C3AED"/>
+                        <rect x="26.5" y="37" width="10.5" height="15.5" rx="5.2" fill="#F5F3FF" stroke="#C4B5FD" stroke-width="1.6"/>
+                        <rect x="43" y="37" width="10.5" height="15.5" rx="5.2" fill="#F5F3FF" stroke="#C4B5FD" stroke-width="1.6"/>
+                    </svg>
+                </div>
+                <div class="tool-meta">
+                    <h3>प्रेगनेंसी वजन और BMI गाइड</h3>
+                    <p>सप्ताह के अनुसार स्वस्थ वजन (IOM मानक) और भारतीय पोषण गाइड</p>
+                </div>
+                <div class="tool-chev-circle"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg></div>
+            </button>
+
+            <!-- 5. Family Planning Guide -->
+            <button type="button" class="tool-card-3d bevel-blue" data-open-view="planning">
+                <div class="big-3d-ico-wrap">
+                    <svg width="72" height="72" viewBox="0 0 80 80" fill="none">
+                        <defs>
+                            <linearGradient id="gFpBg" x1="10" y1="6" x2="70" y2="74" gradientUnits="userSpaceOnUse">
+                                <stop offset="0%" stop-color="#38BDF8"/>
+                                <stop offset="50%" stop-color="#0EA5E9"/>
+                                <stop offset="100%" stop-color="#0284C7"/>
+                            </linearGradient>
+                            <linearGradient id="gFpGl" x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.52"/>
+                                <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+                            </linearGradient>
+                            <filter id="fFpDs" x="-14%" y="-10%" width="128%" height="132%">
+                                <feDropShadow dx="0" dy="5" stdDeviation="3.5" flood-color="#0284C7" flood-opacity="0.26"/>
+                            </filter>
+                        </defs>
+                        <rect filter="url(#fFpDs)" x="8" y="6" width="64" height="64" rx="20" fill="url(#gFpBg)"/>
+                        <rect x="9.5" y="7.5" width="61" height="61" rx="18.5" stroke="#FFFFFF" stroke-opacity="0.35" stroke-width="1.5"/>
+                        <path d="M16 10H64C67.5 10 70 12.5 70 16V26C56 32 24 32 10 26V16C10 12.5 12.5 10 16 10Z" fill="url(#gFpGl)"/>
+                        <path d="M40 19L56.5 25.5V37.5C56.5 47.8 49.4 55.4 40 58.6C30.6 55.4 23.5 47.8 23.5 37.5V25.5L40 19Z" fill="#FFFFFF"/>
+                        <circle cx="32.5" cy="33" r="3" fill="#0284C7"/>
+                        <path d="M27.5 45.5C27.5 40.8 29.8 38.2 32.5 38.2C34.4 38.2 35.8 39.4 36.4 41.2V45.5H27.5Z" fill="#0284C7"/>
+                        <circle cx="47.5" cy="33.5" r="2.9" fill="#0EA5E9"/>
+                        <path d="M43.6 41.2C44.2 39.4 45.6 38.2 47.5 38.2C50.2 38.2 52.5 40.8 52.5 45.5H43.6V41.2Z" fill="#0EA5E9"/>
+                        <circle cx="40" cy="38.2" r="2.4" fill="#F43F5E"/>
+                        <path d="M36.2 47.5C36.2 44.2 37.8 42.2 40 42.2C42.2 42.2 43.8 44.2 43.8 47.5H36.2Z" fill="#F43F5E"/>
+                    </svg>
+                </div>
+                <div class="tool-meta">
+                    <h3>परिवार नियोजन गाइड</h3>
+                    <p>सुरक्षित सरकारी गर्भनिरोधक उपाय एवं आपातकालीन जानकारी</p>
+                </div>
+                <div class="tool-chev-circle"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg></div>
+            </button>
+        </div>
+
+        <!-- =========================================================
+             HIGHLIGHTED GOVERNMENT HEALTH SCHEMES
+        ========================================================= -->
+        <div class="sarkari-highlight-box">
+            <div class="tricolour-strip"></div>
+            <div class="sarkari-inner">
+                <div class="sarkari-top-row">
+                    <div class="sarkari-ico-badge">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M12 10v6M9 13h6"/>
+                        </svg>
+                    </div>
+                    <h2 class="sarkari-heading">सरकारी स्वास्थ्य योजनाएं</h2>
+                    <p class="sarkari-sub">भारत सरकार द्वारा गर्भवती महिलाओं के लिए 100% निःशुल्क लाभ</p>
+                </div>
+
+                <div class="sarkari-stats-row">
+                    <div class="sarkari-stat-chip">₹5,000+ सहायता</div>
+                    <div class="sarkari-stat-chip">मुफ़्त जांच व दवा</div>
+                    <div class="sarkari-stat-chip">108/102 एम्बुलेंस</div>
+                </div>
+
+                <div class="clean-stack">
+                    <div class="hi-scheme-card">
+                        <button type="button" class="hi-scheme-trigger">
+                            <div class="hi-scheme-head">
+                                <span class="hi-scheme-title">PMMVY — प्रधानमंत्री मातृ वंदना योजना</span>
+                                <span class="hi-badge hb-green">₹5,000 – ₹6,000</span>
+                            </div>
+                            <p class="hi-scheme-sum">पहली संतान पर ₹5,000 और दूसरी बेटी होने पर ₹6,000 की सीधी बैंक सहायता।</p>
+                            <span class="hi-expand-hint">लाभ और आवेदन कैसे करें? <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="6 9 12 15 18 9"/></svg></span>
+                        </button>
+                        <div class="hi-scheme-body">
+                            <strong>लाभ और आवेदन:</strong> गर्भवती एवं स्तनपान कराने वाली माताओं को पोषण हेतु राशि सीधे बैंक खाते (DBT) में मिलती है। नजदीकी <strong>आंगनवाड़ी केंद्र</strong> या <strong>ASHA दीदी</strong> से आधार कार्ड, MCP कार्ड व बैंक पासबुक के साथ पंजीकरण कराएं।
+                        </div>
+                    </div>
+
+                    <div class="hi-scheme-card">
+                        <button type="button" class="hi-scheme-trigger">
+                            <div class="hi-scheme-head">
+                                <span class="hi-scheme-title">PMSMA — प्रधानमंत्री सुरक्षित मातृत्व अभियान</span>
+                                <span class="hi-badge hb-teal">हर माह 9 तारीख</span>
+                            </div>
+                            <p class="hi-scheme-sum">हर महीने की 9 तारीख को सरकारी अस्पताल में मुफ़्त डॉक्टर जांच व सोनोग्राफी।</p>
+                            <span class="hi-expand-hint">लाभ और आवेदन कैसे करें? <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="6 9 12 15 18 9"/></svg></span>
+                        </button>
+                        <div class="hi-scheme-body">
+                            <strong>लाभ व प्रक्रिया:</strong> दूसरी और तीसरी तिमाही की गर्भवती महिलाओं को सरकारी अस्पताल (PHC/CHC) में विशेषज्ञ डॉक्टर द्वारा निःशुल्क जांच, अल्ट्रासाउंड, खून-पेशाब जांच व दवाएं मुफ़्त मिलती हैं। बस अपना MCP कार्ड साथ ले जाएं।
+                        </div>
+                    </div>
+
+                    <div class="hi-scheme-card">
+                        <button type="button" class="hi-scheme-trigger">
+                            <div class="hi-scheme-head">
+                                <span class="hi-scheme-title">JSY — जननी सुरक्षा योजना</span>
+                                <span class="hi-badge hb-amber">नकद सहायता</span>
+                            </div>
+                            <p class="hi-scheme-sum">सरकारी या मान्यता प्राप्त अस्पताल में सुरक्षित डिलीवरी पर नकद सहायता।</p>
+                            <span class="hi-expand-hint">लाभ और आवेदन कैसे करें? <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="6 9 12 15 18 9"/></svg></span>
+                        </button>
+                        <div class="hi-scheme-body">
+                            <strong>लाभ व आवेदन:</strong> संस्थागत प्रसव कराने पर ग्रामीण क्षेत्रों में <strong>₹1,400</strong> व शहरी क्षेत्रों में <strong>₹1,000</strong> की सहायता मिलती है। प्रसव पूर्व ASHA दीदी या सरकारी अस्पताल में पंजीकरण कराएं।
+                        </div>
+                    </div>
+
+                    <div class="hi-scheme-card">
+                        <button type="button" class="hi-scheme-trigger">
+                            <div class="hi-scheme-head">
+                                <span class="hi-scheme-title">JSSK — जननी शिशु सुरक्षा कार्यक्रम</span>
+                                <span class="hi-badge hb-blue">100% मुफ़्त सेवा</span>
+                            </div>
+                            <p class="hi-scheme-sum">मुफ़्त डिलीवरी, दवाइयाँ, जांच, अस्पताल में भोजन व एम्बुलेंस सुविधा।</p>
+                            <span class="hi-expand-hint">लाभ और आवेदन कैसे करें? <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="6 9 12 15 18 9"/></svg></span>
+                        </button>
+                        <div class="hi-scheme-body">
+                            <strong>लाभ व प्रक्रिया:</strong> सभी सरकारी अस्पतालों में सामान्य व सिजेरियन प्रसव, दवाएं, रक्त व्यवस्था, भोजन और <strong>102/108</strong> एम्बुलेंस सेवा सभी गर्भवती महिलाओं के लिए पूरी तरह नि:शुल्क है।
+                        </div>
+                    </div>
+
+                    <div class="hi-scheme-card">
+                        <button type="button" class="hi-scheme-trigger">
+                            <div class="hi-scheme-head">
+                                <span class="hi-scheme-title">PM-JAY — आयुष्मान भारत योजना</span>
+                                <span class="hi-badge hb-purple">₹5 लाख कवर</span>
+                            </div>
+                            <p class="hi-scheme-sum">₹5 लाख तक का मुफ़्त इलाज व सिजेरियन प्रसव कवर।</p>
+                            <span class="hi-expand-hint">लाभ और आवेदन कैसे करें? <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="6 9 12 15 18 9"/></svg></span>
+                        </button>
+                        <div class="hi-scheme-body">
+                            <strong>पात्रता व आवेदन:</strong> पात्र परिवारों को सरकारी व सूचीबद्ध निजी अस्पतालों में सालाना <strong>₹5 लाख</strong> तक कैशलेस इलाज व सिजेरियन प्रसव की सुविधा मिलती है। नजदीकी CSC या अस्पताल से आयुष्मान कार्ड बनवाएं।
+                        </div>
+                    </div>
+                </div>
+
+                <div class="sarkari-tip-strip">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#D97706" stroke-width="2.2" style="flex-shrink:0;margin-top:2px;"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+                    <span>सभी सरकारी योजनाओं के लाभ के लिए नजदीकी <strong>आंगनवाड़ी केंद्र</strong> या <strong>ASHA दीदी</strong> से अपना <strong>मातृ एवं शिशु सुरक्षा कार्ड (MCP कार्ड)</strong> अवश्य बनवाएं।</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Emergency Helplines -->
+        <div class="section-label">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2.2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            <span>इमरजेंसी हेल्पलाइन नंबर</span>
+        </div>
+        <div class="helpline-grid">
+            <a href="tel:108" class="helpline-card">
+                <div class="helpline-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M12 5v14M5 12h14"/></svg></div>
+                <div><div class="helpline-num">108</div><div class="helpline-lbl">एम्बुलेंस</div></div>
+            </a>
+            <a href="tel:102" class="helpline-card">
+                <div class="helpline-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg></div>
+                <div><div class="helpline-num">102</div><div class="helpline-lbl">जननी शिशु सुरक्षा</div></div>
+            </a>
+            <a href="tel:104" class="helpline-card">
+                <div class="helpline-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></div>
+                <div><div class="helpline-num">104</div><div class="helpline-lbl">स्वास्थ्य सलाह</div></div>
+            </a>
+            <a href="tel:112" class="helpline-card">
+                <div class="helpline-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+                <div><div class="helpline-num">112</div><div class="helpline-lbl">आपातकालीन सहायता</div></div>
+            </a>
+        </div>
+
+        <!-- Center-Aligned Privacy Card -->
+        <div class="privacy-center-card">
+            <div class="privacy-ico">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                    <rect x="9" y="11" width="6" height="5" rx="1"/>
+                    <path d="M10 11V9a2 2 0 1 1 4 0v2"/>
+                </svg>
+            </div>
+            <h4>पूर्ण गोपनीयता</h4>
+            <p>Maa ka safar आपकी कोई भी व्यक्तिगत जानकारी या तारीख किसी सर्वर पर अपलोड नहीं करता। आपका सभी स्वास्थ्य डेटा सीधे आपके डिवाइस में 100% निजी रहता है।</p>
+        </div>
+
+        <!-- =========================================================
+             PREMIUM FOOTER + 5 INTERACTIVE FAQs
+        ========================================================= -->
+        <footer class="clinic-footer">
+            <div class="footer-brand-block">
+                <div class="brand-row">
+                    <div class="brand-logo-badge" style="width:36px;height:36px;border-radius:11px;">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                            <circle cx="9.5" cy="6.2" r="2.7" fill="#FFFFFF"/>
+                            <circle cx="15.8" cy="10.2" r="2.1" fill="#FFFFFF" opacity="0.92"/>
+                            <path d="M4.8 19.6C4.8 14.3 7.1 10.8 10.5 10.8C12.8 10.8 14.2 12.2 15.1 13.6C16.2 13 17.9 13.3 18.8 14.7C19.5 16 18.9 18.5 16.6 19.6H4.8Z" fill="#FFFFFF"/>
+                        </svg>
+                    </div>
+                    <div class="brand-name footer-brand-wordmark">
+                        <span class="brand-w-maa">Maa</span>
+                        <span class="brand-w-ka">ka</span>
+                        <span class="brand-w-safar">safar</span>
+                        <svg class="brand-flourish" viewBox="0 0 120 10" fill="none" preserveAspectRatio="none"><path d="M2 7.5C34 2 86 1.5 118 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+                        <svg class="brand-sparkle" width="8" height="8" viewBox="0 0 12 12" fill="none"><path d="M6 0.5L7.3 4.7L11.5 6L7.3 7.3L6 11.5L4.7 7.3L0.5 6L4.7 4.7L6 0.5Z" fill="currentColor"/></svg>
+                    </div>
+                </div>
+                <div class="brand-tagline">माँ का सफर — हर कदम पर आपके साथ</div>
+                <div class="footer-trust-row">
+                    <span class="footer-trust-pill">100% मुफ़्त</span>
+                    <span class="footer-trust-pill">पूर्ण गोपनीयता</span>
+                    <span class="footer-trust-pill">भारतीय महिलाओं के लिए</span>
+                </div>
+            </div>
+
+            <div class="faq-heading">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                <span>अक्सर पूछे जाने वाले सवाल (FAQ)</span>
+            </div>
+            <div class="faq-stack">
+                <div class="faq-item">
+                    <button type="button" class="faq-btn"><span>1. क्या संभावित डिलीवरी तारीख (EDD) पूरी तरह सटीक होती है?</span><svg class="faq-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="6 9 12 15 18 9"/></svg></button>
+                    <div class="faq-ans">EDD मानक Naegele नियम (LMP + 280 दिन) पर आधारित एक अनुमान है। लगभग 80% प्रसव EDD के 1–2 सप्ताह आगे-पीछे होते हैं। सटीक पुष्टि के लिए डॉक्टर और पहली तिमाही के अल्ट्रासाउंड की सलाह लें।</div>
+                </div>
+                <div class="faq-item">
+                    <button type="button" class="faq-btn"><span>2. ओव्यूलेशन और फर्टाइल विंडो कैसे काम करती है?</span><svg class="faq-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="6 9 12 15 18 9"/></svg></button>
+                    <div class="faq-ans">आमतौर पर अगली माहवारी से 14 दिन पहले ओव्यूलेशन होता है। ओव्यूलेशन से 4 दिन पहले से लेकर 1 दिन बाद तक के 6 दिन सबसे उपजाऊ (Fertile Window) माने जाते हैं।</div>
+                </div>
+                <div class="faq-item">
+                    <button type="button" class="faq-btn"><span>3. अनियमित पीरियड्स होने पर क्या करें?</span><svg class="faq-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="6 9 12 15 18 9"/></svg></button>
+                    <div class="faq-ans">यदि आपका चक्र अनियमित है, तो पिछले 3 महीनों की औसत चक्र अवधि दर्ज करें। लगातार अनियमितता, बहुत अधिक दर्द या रक्तस्राव के लिए स्त्री रोग विशेषज्ञ से परामर्श लें।</div>
+                </div>
+                <div class="faq-item">
+                    <button type="button" class="faq-btn"><span>4. गर्भावस्था में कितना वजन बढ़ना सुरक्षित है?</span><svg class="faq-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="6 9 12 15 18 9"/></svg></button>
+                    <div class="faq-ans">यह आपके प्री-प्रेगनेंसी BMI पर निर्भर करता है। सामान्य BMI (18.5–24.9) वाली महिलाओं के लिए IOM मानक के अनुसार कुल 11.5 से 16 kg वजन बढ़ना स्वस्थ माना जाता है।</div>
+                </div>
+                <div class="faq-item">
+                    <button type="button" class="faq-btn"><span>5. क्या मेरा स्वास्थ्य डेटा यहाँ पूरी तरह निजी है?</span><svg class="faq-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="6 9 12 15 18 9"/></svg></button>
+                    <div class="faq-ans">हाँ, 100% निजी। किसी लॉगिन या अकाउंट की ज़रूरत नहीं है। सारी गणनाएँ सीधे आपके मोबाइल ब्राउज़र में होती हैं और कोई डेटा किसी सर्वर पर सेव नहीं किया जाता।</div>
+                </div>
+            </div>
+
+            <div class="footer-disclaimer-box">
+                <strong>चिकित्सा अस्वीकरण:</strong> यह टूल केवल सामान्य स्वास्थ्य जानकारी और अनुमान के लिए है। किसी भी चिकित्सीय निर्णय, निदान या उपचार के लिए योग्य डॉक्टर से परामर्श अवश्य लें।
+            </div>
+
+            <div class="footer-divider"></div>
+            <div class="footer-copy">© 2026 Maa ka safar — माँ का सफर</div>
+            <div class="designer-credit">website design by s💚nu</div>
+        </footer>
+    </main>
+
+    <!-- =========================================================
+         VIEW 2: FERTILITY TRACKER
+    ========================================================= -->
+    <section id="view-fertility" class="view-section">
+        <div class="back-home-row">
+            <button type="button" class="back-pill-btn" data-open-view="home">← होम पर लौटें</button>
+        </div>
+
+        <div id="fert-input-wrap" class="form-card">
+            <div class="form-hero">
+                <h2>प्रजनन एवं ओव्यूलेशन ट्रैकर</h2>
+                <p>गर्भधारण के लिए सबसे उपजाऊ दिन और ओव्यूलेशन तारीख जानें</p>
+            </div>
+            <div class="field-group">
+                <label for="fert-lmp">अंतिम माहवारी की तारीख (LMP)</label>
+                <input type="date" id="fert-lmp" class="field-input">
+            </div>
+            <div class="field-group">
+                <label for="fert-cycle">औसत चक्र अवधि (21 से 35 दिन)</label>
+                <input type="number" id="fert-cycle" class="field-input" value="28" min="21" max="35">
+            </div>
+            <div id="fert-warn" class="inline-warn"></div>
+            <button type="button" id="fert-calc-btn" class="btn-submit">फर्टाइल विंडो देखें</button>
+        </div>
+
+        <div id="fert-output-wrap" style="display:none;">
+            <div class="uni-hero">
+                <div class="uni-hero-title" id="fert-hero-ov">--</div>
+                <div class="uni-hero-sub" id="fert-hero-win">फर्टाइल विंडो: --</div>
+                <div class="uni-status-pill" id="fert-status-pill">--</div>
+                <div class="uni-prog-track"><div class="uni-prog-fill" id="fert-prog-bar" style="width:0%;"></div></div>
+            </div>
+
+            <div class="uni-grid">
+                <div class="uni-metric">
+                    <div class="uni-m-ico ico-teal"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="4" fill="currentColor"/><circle cx="12" cy="12" r="9"/></svg></div>
+                    <div class="uni-m-lbl">ओव्यूलेशन तारीख</div>
+                    <div class="uni-m-val" id="out-fert-ov">--</div>
+                </div>
+                <div class="uni-metric">
+                    <div class="uni-m-ico ico-emerald"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div>
+                    <div class="uni-m-lbl">फर्टाइल विंडो (6 दिन)</div>
+                    <div class="uni-m-val" id="out-fert-win">--</div>
+                </div>
+                <div class="uni-metric">
+                    <div class="uni-m-ico ico-rose"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/></svg></div>
+                    <div class="uni-m-lbl">अगली संभावित माहवारी</div>
+                    <div class="uni-m-val" id="out-fert-next">--</div>
+                </div>
+                <div class="uni-metric">
+                    <div class="uni-m-ico ico-indigo"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></div>
+                    <div class="uni-m-lbl">प्रेगनेंसी टेस्ट तारीख</div>
+                    <div class="uni-m-val" id="out-fert-test-card">--</div>
+                </div>
+            </div>
+
+            <div class="uni-detail">
+                <div class="uni-detail-head">
+                    <div class="uni-detail-title-wrap">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                        <h4 id="fert-cal-title">मासिक कैलेंडर</h4>
+                    </div>
+                    <div class="cal-nav-row">
+                        <button type="button" class="cal-nav-btn" id="fert-cal-prev" aria-label="पिछला महीना"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg></button>
+                        <button type="button" class="cal-nav-btn" id="fert-cal-next" aria-label="अगला महीना"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg></button>
+                    </div>
+                </div>
+                <div id="fert-cal-grid"></div>
+                <div class="cal-legend">
+                    <span class="legend-it"><i class="legend-sq" style="background:#0F766E;"></i> पीक ओव्यूलेशन</span>
+                    <span class="legend-it"><i class="legend-sq" style="background:#16A34A;"></i> फर्टाइल विंडो</span>
+                    <span class="legend-it"><i class="legend-sq" style="background:#E11D48;"></i> पीरियड / अगली माहवारी</span>
+                    <span class="legend-it"><i class="legend-sq" style="background:#FFFFFF;border:2px solid #0F172A;"></i> आज</span>
+                </div>
+            </div>
+
+            <div class="uni-detail">
+                <div class="uni-detail-head">
+                    <div class="uni-detail-title-wrap">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+                        <h4>प्रजनन एवं गर्भधारण विवरण</h4>
+                    </div>
+                </div>
+                <div class="inner-sub-card">
+                    <div class="kv-row"><span class="kv-left"><i class="kv-dot" style="background:#0F766E;"></i>पीक फर्टिलिटी दिन</span><span class="kv-val" id="out-fert-peak">--</span></div>
+                    <div class="kv-row"><span class="kv-left"><i class="kv-dot" style="background:#059669;"></i>6-दिन की विंडो</span><span class="kv-val" id="out-fert-win2">--</span></div>
+                    <div class="kv-row"><span class="kv-left"><i class="kv-dot" style="background:#0284C7;"></i>प्रेगनेंसी टेस्ट सही समय</span><span class="kv-val" id="out-fert-test">--</span></div>
+                    <div class="kv-row"><span class="kv-left"><i class="kv-dot" style="background:#64748B;"></i>कम संभावना वाले दिन</span><span class="kv-val">फर्टाइल विंडो के बाहर</span></div>
+                </div>
+            </div>
+
+            <div class="uni-detail">
+                <div class="uni-detail-head">
+                    <div class="uni-detail-title-wrap">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><polyline points="20 6 9 17 4 12"/></svg>
+                        <h4>गर्भधारण के लिए उपयोगी सुझाव</h4>
+                    </div>
+                </div>
+                <div class="tip-list">
+                    <div class="tip-row"><span class="tip-num">1</span><span class="tip-txt">गर्भधारण की योजना बनाते समय डॉक्टर की सलाह से फोलिक एसिड (400 mcg) रोज़ाना लेना शुरू करें।</span></div>
+                    <div class="tip-row"><span class="tip-num">2</span><span class="tip-txt">ओव्यूलेशन के लक्षण जैसे हल्का पेट दर्द या साफ व लचीला सर्वाइकल म्यूकस पहचानने से सटीकता बढ़ती है।</span></div>
+                    <div class="tip-row"><span class="t
